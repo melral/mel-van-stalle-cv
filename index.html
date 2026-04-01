@@ -3,31 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mel van Stalle | Technical CV & Portfolio</title>
+    <title>Mel van Stalle | Technical CV Website</title>
     <meta
       name="description"
-      content="Premium interactive CV website for Mel van Stalle - practical technical talent with an electrical background, warehouse operations experience, and a calm reliable work style."
+      content="Interactive premium CV website for Mel van Stalle: practical technical professional with an electrical background, logistics experience, and a calm, reliable work style."
     />
-    <meta name="theme-color" content="#0c1422" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <meta name="theme-color" content="#0b1320" />
+    <meta property="og:title" content="Mel van Stalle | Technical CV Website" />
+    <meta
+      property="og:description"
+      content="Practical technical talent from Oosterhout, Netherlands. Electrical background, warehouse operations, customer support, and calm execution."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1320'/%3E%3Cpath d='M16 46V18h6l10 16 10-16h6v28h-6V29l-8 13h-4l-8-13v17z' fill='%236cc6ff'/%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Sora:wght@500;600;700;800&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="bg-orb orb-a" aria-hidden="true"></div>
-    <div class="bg-orb orb-b" aria-hidden="true"></div>
-    <div class="bg-orb orb-c" aria-hidden="true"></div>
+    <div class="ambient ambient-a" aria-hidden="true"></div>
+    <div class="ambient ambient-b" aria-hidden="true"></div>
+    <div class="ambient ambient-c" aria-hidden="true"></div>
 
-    <header class="top-nav glass-panel">
-      <a href="#hero" class="brand" id="brandToggle">Mel van Stalle</a>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a class="nav-link active" href="#about">About</a>
+    <header class="top-nav glass-panel" role="banner">
+      <a href="#hero" class="brand" id="brandToggle" aria-label="Go to top">Mel van Stalle</a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="#hero">Home</a>
+        <a class="nav-link" href="#about">About</a>
         <a class="nav-link" href="#experience">Experience</a>
         <a class="nav-link" href="#education">Education</a>
         <a class="nav-link" href="#skills">Skills</a>
@@ -36,30 +49,30 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark mode">
-          <span class="theme-glyph" aria-hidden="true">T</span>
+        <button class="icon-btn" id="themeToggle" aria-label="Switch to light mode" title="Theme">
+          <span class="theme-glyph" id="themeGlyph" aria-hidden="true">D</span>
         </button>
       </div>
     </header>
 
-    <main>
-      <section id="hero" class="section hero">
-        <div class="container hero-grid">
-          <div class="hero-copy reveal">
-            <p class="kicker">Digital CV</p>
-            <h1>Mel van Stalle</h1>
-            <p class="hero-title">
+    <main id="mainContent">
+      <section id="hero" class="section hero" aria-labelledby="heroTitle">
+        <div class="container hero-layout">
+          <div class="hero-content reveal">
+            <p class="eyebrow">Digital CV</p>
+            <h1 id="heroTitle">Mel van Stalle</h1>
+            <p class="hero-role">
               Technical Professional | Electrical Background | Practical Problem Solver
             </p>
             <p class="hero-intro">
-              I am a practical and calm professional with a strong interest in technology, people,
-              and continuous growth. My background combines electrical training, warehouse
-              operations, and customer-facing work - with a focus on reliability, teamwork, and
-              getting things done properly.
+              Hands-on, calm, and dependable. I combine technical roots in electrical work with
+              practical experience in logistics and customer-facing support. I like clear systems,
+              useful solutions, and steady execution.
             </p>
-            <p class="rotating-line">
-              <span class="rotating-label">Current focus:</span>
-              <span class="rotating-text" id="rotatingText">Solving practical problems.</span>
+
+            <p class="hero-rotator" aria-live="polite">
+              <span class="rotator-label">Current focus</span>
+              <span class="rotator-text" id="rotatingText">Solving practical problems.</span>
             </p>
 
             <div class="cta-row">
@@ -69,7 +82,7 @@
             </div>
           </div>
 
-          <aside class="hero-panel glass-panel reveal">
+          <aside class="hero-profile glass-panel reveal" aria-label="Quick profile details">
             <h2>Quick Profile</h2>
             <ul class="meta-list">
               <li><span>Location</span><strong>Oosterhout, Netherlands</strong></li>
@@ -81,47 +94,46 @@
         </div>
       </section>
 
-      <section id="about" class="section">
+      <section id="about" class="section" aria-labelledby="aboutHeading">
         <div class="container">
           <header class="section-head reveal">
             <p class="section-label">About Me</p>
-            <h2>Calm execution, practical thinking, technical curiosity.</h2>
+            <h2 id="aboutHeading">Grounded in practical work, driven by technical growth.</h2>
           </header>
 
-          <div class="about-grid">
+          <div class="about-layout">
             <article class="glass-panel reveal">
               <p>
-                I enjoy hands-on work where structure, reliability, and teamwork matter. Through
-                electrical training and practical jobs in logistics and customer support, I have
-                developed a grounded work style: stay focused, communicate clearly, and solve
-                problems step by step.
+                I enjoy technical and operational environments where reliability matters. My work
+                path combines electrical training, warehouse operations, and customer support. That
+                mix taught me to stay calm, communicate clearly, and keep quality consistent.
               </p>
               <p>
-                I am motivated by technology and by helping people. Whether supporting a customer
-                at the counter, organizing warehouse flow, or assisting technical tasks, I aim to
-                be dependable and easy to work with.
+                I am naturally social and team-oriented, and I like helping people while keeping
+                workflows organized. My next step is to continue developing in technical roles where
+                practical thinking and discipline are valued.
               </p>
             </article>
 
             <article class="glass-panel reveal">
-              <h3>What I bring</h3>
+              <h3>Working style</h3>
               <ul class="plain-list">
-                <li>Practical technical mindset with electrical installation foundation</li>
-                <li>Experience in warehouse operations and order preparation</li>
-                <li>Customer interaction, advising, and service attitude</li>
-                <li>Social, patient, friendly, and helpful team behavior</li>
-                <li>Strong motivation to keep learning and growing in technical work</li>
+                <li>Practical and hands-on approach to daily tasks</li>
+                <li>Structured execution with attention to safety and order</li>
+                <li>Comfortable in both technical and customer-facing situations</li>
+                <li>Calm under pressure and consistent in teamwork</li>
+                <li>Motivated to learn fast and improve continuously</li>
               </ul>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="experience" class="section">
+      <section id="experience" class="section" aria-labelledby="experienceHeading">
         <div class="container">
           <header class="section-head reveal">
             <p class="section-label">Work Experience</p>
-            <h2>Professional path</h2>
+            <h2 id="experienceHeading">Professional path</h2>
           </header>
 
           <div class="timeline" id="timeline">
@@ -131,13 +143,12 @@
                 <p class="timeline-meta">Bailey | Oosterhout | Oct 2023 - Present</p>
               </header>
               <p class="timeline-summary">
-                Supporting daily warehouse flow in a structured environment with focus on
-                consistency, order accuracy, and teamwork.
+                Warehouse role focused on daily flow, organization, and consistent execution.
               </p>
               <ul>
-                <li>Handle daily inbound and outbound warehouse activities.</li>
-                <li>Support order flow and keep materials organized for smooth processing.</li>
-                <li>Work with colleagues to maintain a safe and efficient warehouse routine.</li>
+                <li>Support inbound and outbound warehouse activities.</li>
+                <li>Help maintain accurate stock movement and order preparation flow.</li>
+                <li>Contribute to a safe, structured, and efficient work environment.</li>
                 <li>[Add recent role details]</li>
                 <li>[Add achievements]</li>
               </ul>
@@ -149,14 +160,14 @@
                 <p class="timeline-meta">Yesss | Oosterhout | Jul 2022 - Jul 2023</p>
               </header>
               <p class="timeline-summary">
-                Combined counter support and warehouse coordination, helping customers while keeping
-                operations organized.
+                Combined customer counter support and warehouse operations in a practical,
+                service-oriented role.
               </p>
               <ul>
                 <li>Helped customers at the counter with practical and friendly service.</li>
                 <li>Provided advising and sales support based on customer needs.</li>
                 <li>Prepared customer orders and supported timely handover.</li>
-                <li>Kept warehouse, counter, and offices organized and presentable.</li>
+                <li>Kept warehouse, counter, and offices organized.</li>
                 <li>Received and checked incoming goods for accuracy and condition.</li>
               </ul>
             </article>
@@ -167,31 +178,31 @@
                 <p class="timeline-meta">R&amp;S Electro | Oosterhout | Jul 2021 - Jul 2022</p>
               </header>
               <p class="timeline-summary">
-                Assisted technical work in electrical environments while building practical field
-                experience and discipline.
+                Assisted field activities in electrical environments while strengthening practical
+                technical discipline.
               </p>
               <ul>
                 <li>Supported electrical installation tasks under guidance.</li>
-                <li>Prepared materials, tools, and work areas for daily jobs.</li>
-                <li>Followed safety procedures and site instructions carefully.</li>
+                <li>Prepared tools, materials, and work areas for daily execution.</li>
+                <li>Followed safety procedures and team instructions on site.</li>
                 <li>[Add exact project types]</li>
                 <li>[Add achievements]</li>
               </ul>
             </article>
 
-            <article class="timeline-item glass-panel reveal" data-secret="Strong foundations matter more than shortcuts.">
+            <article class="timeline-item glass-panel reveal" data-secret="Strong foundations beat shortcuts.">
               <header>
                 <h3>Leerling Monteur</h3>
                 <p class="timeline-meta">IW Brabant-Zeeland | Breda | Jun 2018 - Jul 2020</p>
               </header>
               <p class="timeline-summary">
-                Apprenticeship period focused on learning electrical installation fundamentals and
-                applying them in real work settings.
+                Apprenticeship period focused on electrical installation fundamentals and practical
+                execution in real work settings.
               </p>
               <ul>
-                <li>Learned and practiced core electrical installation basics.</li>
-                <li>Worked alongside experienced professionals in day-to-day technical tasks.</li>
-                <li>Developed work discipline, safety awareness, and practical execution.</li>
+                <li>Learned and applied electrical installation basics.</li>
+                <li>Worked alongside experienced professionals in daily technical tasks.</li>
+                <li>Developed practical rhythm, safety awareness, and reliability.</li>
                 <li>[Add exact responsibilities]</li>
               </ul>
             </article>
@@ -202,13 +213,12 @@
                 <p class="timeline-meta">McDonald&apos;s | Oosterhout | 2016 - Jul 2018</p>
               </header>
               <p class="timeline-summary">
-                Worked in a fast-paced team environment with focus on service, consistency, and
-                supporting daily operations.
+                Built teamwork and service consistency in a fast-paced operational environment.
               </p>
               <ul>
-                <li>Supported daily tasks in a structured, high-tempo setting.</li>
-                <li>Collaborated with team members to maintain service quality.</li>
-                <li>Built customer-facing communication and teamwork skills.</li>
+                <li>Contributed to daily tasks in a structured, high-tempo team setting.</li>
+                <li>Supported consistent service quality and collaboration on shift.</li>
+                <li>Strengthened communication and customer-facing skills.</li>
                 <li>[Add specific responsibilities]</li>
               </ul>
             </article>
@@ -216,20 +226,20 @@
         </div>
       </section>
 
-      <section id="education" class="section">
+      <section id="education" class="section" aria-labelledby="educationHeading">
         <div class="container">
           <header class="section-head reveal">
             <p class="section-label">Education</p>
-            <h2>Technical learning journey</h2>
+            <h2 id="educationHeading">Technical learning journey</h2>
           </header>
 
-          <div class="edu-grid">
+          <div class="education-grid">
             <article class="glass-panel reveal">
               <h3>Monteur elektrotechnische installaties</h3>
               <p class="edu-meta">Radiuscollege | Breda | Jun 2018 - Jul 2020</p>
               <p>
                 Completed study period focused on electrical installation fundamentals and practical
-                technical preparation.
+                preparation for technical work.
               </p>
             </article>
 
@@ -237,34 +247,40 @@
               <h3>Additional Study Period</h3>
               <p class="edu-meta">Radius College | Breda | Jun 2021 - Jul 2022</p>
               <p>
-                Follow-up learning period that contributed to practical development and clarified
-                long-term direction in technical work. This period was not completed.
+                Additional learning period that contributed to broader technical development and
+                career direction. This period was not completed.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="skills" class="section">
+      <section id="skills" class="section" aria-labelledby="skillsHeading">
         <div class="container">
           <header class="section-head reveal">
             <p class="section-label">Skills &amp; Certifications</p>
-            <h2>Practical capabilities and strengths</h2>
+            <h2 id="skillsHeading">Practical capability map</h2>
           </header>
 
           <div class="skills-layout">
             <article class="glass-panel reveal">
-              <h3>Technical &amp; Practical Focus Areas</h3>
-              <p class="small-note">Self-assessed focus levels for quick overview.</p>
+              <h3>Technical and Practical Focus</h3>
+              <p class="small-note">Self-assessed overview for quick context.</p>
 
               <div class="skill-bar">
                 <div class="bar-head">
                   <span>Electrical installation background</span>
                   <span class="bar-value">0%</span>
                 </div>
-                <div class="bar-track">
-                  <span class="bar-fill" data-level="78"></span>
+                <div class="bar-track"><span class="bar-fill" data-level="78"></span></div>
+              </div>
+
+              <div class="skill-bar">
+                <div class="bar-head">
+                  <span>Technical support mindset</span>
+                  <span class="bar-value">0%</span>
                 </div>
+                <div class="bar-track"><span class="bar-fill" data-level="80"></span></div>
               </div>
 
               <div class="skill-bar">
@@ -272,9 +288,7 @@
                   <span>Warehouse operations</span>
                   <span class="bar-value">0%</span>
                 </div>
-                <div class="bar-track">
-                  <span class="bar-fill" data-level="85"></span>
-                </div>
+                <div class="bar-track"><span class="bar-fill" data-level="86"></span></div>
               </div>
 
               <div class="skill-bar">
@@ -282,37 +296,23 @@
                   <span>Customer interaction</span>
                   <span class="bar-value">0%</span>
                 </div>
-                <div class="bar-track">
-                  <span class="bar-fill" data-level="82"></span>
-                </div>
+                <div class="bar-track"><span class="bar-fill" data-level="82"></span></div>
               </div>
 
               <div class="skill-bar">
                 <div class="bar-head">
-                  <span>Organization &amp; structure</span>
+                  <span>Organization and practical problem solving</span>
                   <span class="bar-value">0%</span>
                 </div>
-                <div class="bar-track">
-                  <span class="bar-fill" data-level="84"></span>
-                </div>
-              </div>
-
-              <div class="skill-bar">
-                <div class="bar-head">
-                  <span>Practical problem solving</span>
-                  <span class="bar-value">0%</span>
-                </div>
-                <div class="bar-track">
-                  <span class="bar-fill" data-level="80"></span>
-                </div>
+                <div class="bar-track"><span class="bar-fill" data-level="84"></span></div>
               </div>
             </article>
 
-            <div class="skills-cards">
+            <div class="skill-groups">
               <article class="glass-panel reveal">
                 <h3>Technical</h3>
                 <div class="chip-wrap">
-                  <span class="chip">Electrical installation foundation</span>
+                  <span class="chip">Electrical installation background</span>
                   <span class="chip">Technical support mindset</span>
                   <span class="chip">Safety-aware workflow</span>
                 </div>
@@ -322,6 +322,7 @@
                 <h3>Practical</h3>
                 <div class="chip-wrap">
                   <span class="chip">Warehouse operations</span>
+                  <span class="chip">Customer interaction</span>
                   <span class="chip">Order preparation</span>
                   <span class="chip">Organization</span>
                   <span class="chip">Teamwork</span>
@@ -358,61 +359,63 @@
         </div>
       </section>
 
-      <section id="strengths" class="section">
+      <section id="strengths" class="section" aria-labelledby="strengthsHeading">
         <div class="container">
           <header class="section-head reveal">
             <p class="section-label">Personal Strengths</p>
-            <h2>How I work with people and teams</h2>
+            <h2 id="strengthsHeading">How I contribute in teams</h2>
           </header>
 
           <div class="strength-grid">
             <article class="glass-panel reveal">
               <h3>Social</h3>
-              <p>I connect quickly with colleagues and customers in daily work situations.</p>
+              <p>Comfortable connecting with colleagues and customers.</p>
             </article>
             <article class="glass-panel reveal">
               <h3>Friendly</h3>
-              <p>I keep communication approachable, clear, and respectful.</p>
+              <p>Clear and respectful communication in daily collaboration.</p>
             </article>
             <article class="glass-panel reveal">
               <h3>Patient</h3>
-              <p>I stay calm under pressure and keep a steady pace when solving tasks.</p>
+              <p>Steady mindset when pressure rises or tasks become complex.</p>
             </article>
             <article class="glass-panel reveal">
               <h3>Helpful</h3>
-              <p>I support teammates when needed and contribute to a positive workflow.</p>
+              <p>Supportive attitude and practical assistance where needed.</p>
             </article>
             <article class="glass-panel reveal">
               <h3>Practical mindset</h3>
-              <p>I focus on useful solutions that work in real environments.</p>
+              <p>Focused on realistic solutions that work in the real world.</p>
             </article>
             <article class="glass-panel reveal">
               <h3>Reliable work ethic</h3>
-              <p>I value consistency, responsibility, and finishing work properly.</p>
+              <p>Consistent execution, ownership, and follow-through.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="contact" class="section">
+      <section id="contact" class="section" aria-labelledby="contactHeading">
         <div class="container">
           <header class="section-head reveal">
             <p class="section-label">Contact</p>
-            <h2>Open to technical opportunities and strong teams</h2>
+            <h2 id="contactHeading">Open to technical opportunities</h2>
           </header>
 
           <article class="glass-panel contact-panel reveal">
             <div class="contact-main">
               <p>
-                If you would like to connect about opportunities, collaboration, or a practical
-                technical role, I would be happy to hear from you.
+                If you are looking for someone practical, reliable, and motivated to keep learning,
+                feel free to connect.
               </p>
               <div class="contact-actions">
                 <a class="btn btn-primary" href="#" data-placeholder-link>LinkedIn</a>
                 <a class="btn btn-ghost" href="#" data-placeholder-link>Email: [Add email]</a>
                 <a class="btn btn-glass" href="#" data-placeholder-link>Phone: [Add phone]</a>
+                <a class="btn btn-glass" href="#" data-download-placeholder>Download CV</a>
               </div>
             </div>
+
             <div class="contact-side">
               <p><span>Location</span><strong>Oosterhout, Netherlands</strong></p>
               <p><span>LinkedIn</span><strong>[Add LinkedIn URL]</strong></p>
@@ -423,19 +426,19 @@
         </div>
       </section>
 
-      <section id="easter-eggs" class="section">
+      <section id="easter-eggs" class="section" aria-labelledby="easterHeading">
         <div class="container">
           <header class="section-head reveal">
             <p class="section-label">Hidden Easter Eggs</p>
-            <h2>Subtle extras for curious visitors</h2>
+            <h2 id="easterHeading">Quiet details for curious visitors</h2>
           </header>
 
           <article class="glass-panel reveal">
             <ul class="plain-list">
-              <li>Engineer mode via the gear icon.</li>
-              <li>Blueprint mode via the footer control or double-click on the name.</li>
-              <li>Small hover messages hidden in timeline cards.</li>
-              <li>A quiet footer signature for those who read to the end.</li>
+              <li>A hidden blueprint view can be unlocked.</li>
+              <li>The small gear in the corner enables engineer mode.</li>
+              <li>Timeline cards reveal subtle notes when hovered.</li>
+              <li>The footer carries a low-key signature message.</li>
             </ul>
           </article>
         </div>
@@ -445,14 +448,19 @@
     <footer class="site-footer">
       <div class="container footer-row">
         <p>&copy; <span id="yearNow"></span> Mel van Stalle</p>
-        <button id="blueprintToggle" class="blueprint-toggle" aria-label="Toggle blueprint mode">
-          Blueprint
+        <button
+          id="blueprintToggle"
+          class="blueprint-toggle"
+          aria-label="Toggle blueprint mode"
+          title="Blueprint mode"
+        >
+          .
         </button>
         <p class="footer-secret">Built with patience, coffee and practical thinking.</p>
       </div>
     </footer>
 
-    <button id="engineerToggle" class="engineer-toggle" aria-label="Toggle engineer mode">
+    <button id="engineerToggle" class="engineer-toggle" aria-label="Toggle engineer mode" title="Engineer mode">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path
           d="M20.5 13.2v-2.4l-2-.5a6.8 6.8 0 0 0-.6-1.5l1.1-1.8-1.7-1.7-1.8 1.1a6.8 6.8 0 0 0-1.5-.6l-.5-2H11l-.5 2a6.8 6.8 0 0 0-1.5.6L7.2 5.3 5.5 7l1.1 1.8c-.3.5-.5 1-.6 1.5l-2 .5v2.4l2 .5c.1.5.3 1 .6 1.5L5.5 17l1.7 1.7 1.8-1.1c.5.3 1 .5 1.5.6l.5 2h2.4l.5-2c.5-.1 1-.3 1.5-.6l1.8 1.1 1.7-1.7-1.1-1.8c.3-.5.5-1 .6-1.5l2-.5ZM12.2 15.4a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8Z"
