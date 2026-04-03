@@ -1,20 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mel van Stalle | Technical CV Website</title>
+    <title>Mel van Stalle | Technisch CV</title>
     <meta
       name="description"
-      content="Interactive premium CV website for Mel van Stalle: practical technical professional with an electrical background, logistics experience, and a calm, reliable work style."
+      content="Interactieve premium cv-website voor Mel van Stalle: praktisch technisch professional met een elektrotechnische achtergrond, logistieke ervaring en een rustige, betrouwbare werkhouding."
     />
-    <meta name="theme-color" content="#0b1320" />
-    <meta property="og:title" content="Mel van Stalle | Technical CV Website" />
+    <meta name="theme-color" id="themeColorMeta" content="#0b1320" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:title" content="Mel van Stalle | Technisch CV" />
     <meta
       property="og:description"
-      content="Practical technical talent from Oosterhout, Netherlands. Electrical background, warehouse operations, customer support, and calm execution."
+      content="Praktisch technisch talent uit Oosterhout. Elektrotechnische achtergrond, magazijnervaring, klantcontact en rustige uitvoering."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:image" content="preview-card.svg" />
+    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Previewkaart voor de technische cv-website van Mel van Stalle" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mel van Stalle | Technisch CV" />
+    <meta
+      name="twitter:description"
+      content="Praktisch technisch talent uit Oosterhout. Elektrotechnische achtergrond, magazijnervaring, klantcontact en rustige uitvoering."
+    />
+    <meta name="twitter:image" content="preview-card.svg" />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -26,31 +40,86 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Sora:wght@500;600;700;800&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=20260402e" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mel van Stalle",
+        "jobTitle": "Technisch professional",
+        "sameAs": ["https://www.linkedin.com/in/mel-van-stalle-08941a290"],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Oosterhout",
+          "addressCountry": "NL"
+        },
+        "knowsLanguage": ["Nederlands", "Engels"],
+        "knowsAbout": [
+          "Elektrotechnische installaties",
+          "Magazijnwerk",
+          "Klantcontact",
+          "Praktisch problemen oplossen"
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "B-VCA"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Hoogwerker"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div class="ambient ambient-a" aria-hidden="true"></div>
     <div class="ambient ambient-b" aria-hidden="true"></div>
     <div class="ambient ambient-c" aria-hidden="true"></div>
 
-    <a class="skip-link" href="#mainContent">Skip to content</a>
+    <a class="skip-link" href="#mainContent">Ga naar inhoud</a>
 
     <header class="top-nav glass-panel" role="banner">
-      <a href="#hero" class="brand" id="brandToggle" aria-label="Go to top">Mel van Stalle</a>
+      <a href="#hero" class="brand" id="brandToggle" aria-label="Ga naar boven">Mel van Stalle</a>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a class="nav-link" href="#hero">Home</a>
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#education">Education</a>
-        <a class="nav-link" href="#skills">Skills</a>
-        <a class="nav-link" href="#strengths">Strengths</a>
+      <nav class="nav-links" id="siteNav" aria-label="Hoofdnavigatie">
+        <a class="nav-link" href="#hero">Start</a>
+        <a class="nav-link" href="#about">Over mij</a>
+        <a class="nav-link" href="#experience">Ervaring</a>
+        <a class="nav-link" href="#education">Opleiding</a>
+        <a class="nav-link" href="#skills">Vaardigheden</a>
+        <a class="nav-link" href="#strengths">Sterke punten</a>
         <a class="nav-link" href="#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" aria-label="Switch to light mode" title="Theme">
-          <span class="theme-glyph" id="themeGlyph" aria-hidden="true">D</span>
+        <button class="icon-btn" id="themeToggle" aria-label="Schakel naar lichte modus" title="Thema">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path
+              d="M12 2.5v2.3M12 19.2v2.3M21.5 12h-2.3M4.8 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3"
+            ></path>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M14.8 3.2a8.8 8.8 0 1 0 6 15.3A9.6 9.6 0 0 1 14.8 3.2Z"
+            ></path>
+          </svg>
+        </button>
+        <button
+          class="icon-btn menu-btn"
+          id="navToggle"
+          aria-label="Open navigatie"
+          aria-expanded="false"
+          aria-controls="siteNav"
+          title="Navigatie"
+        >
+          <span class="menu-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
         </button>
       </div>
     </header>
@@ -59,37 +128,66 @@
       <section id="hero" class="section hero" aria-labelledby="heroTitle">
         <div class="container hero-layout">
           <div class="hero-content reveal">
-            <p class="eyebrow">Digital CV</p>
+            <p class="eyebrow">Digitaal cv</p>
             <h1 id="heroTitle">Mel van Stalle</h1>
             <p class="hero-role">
-              Technical Professional | Electrical Background | Practical Problem Solver
+              Technisch professional | Elektrotechnische achtergrond | Praktische probleemoplosser
             </p>
             <p class="hero-intro">
-              Hands-on, calm, and dependable. I combine technical roots in electrical work with
-              practical experience in logistics and customer-facing support. I like clear systems,
-              useful solutions, and steady execution.
+              Praktisch, rustig en betrouwbaar. Ik combineer mijn technische basis in de
+              elektrotechniek met ervaring in logistiek en klantgericht werk. Ik houd van duidelijke
+              systemen, nuttige oplossingen en stabiele uitvoering.
             </p>
+            <ul class="hero-proof" aria-label="Belangrijkste profielpunten">
+              <li>Elektrotechnische basis</li>
+              <li>B-VCA gecertificeerd</li>
+              <li>Magazijn &amp; klantcontact</li>
+            </ul>
 
             <p class="hero-rotator" aria-live="polite">
-              <span class="rotator-label">Current focus</span>
-              <span class="rotator-text" id="rotatingText">Solving practical problems.</span>
+              <span class="rotator-label">Huidige focus</span>
+              <span class="rotator-text" id="rotatingText">Praktische problemen oplossen.</span>
             </p>
 
             <div class="cta-row">
-              <a class="btn btn-primary" href="#experience">View Experience</a>
+              <a class="btn btn-primary" href="#experience">Bekijk ervaring</a>
               <a class="btn btn-ghost" href="#contact">Contact</a>
-              <a class="btn btn-glass" href="#" data-download-placeholder>Download CV</a>
+              <a
+                class="btn btn-glass"
+                href="#"
+                data-contact-link="cv"
+                data-fallback-label="Cv op aanvraag"
+                data-contact-download="true"
+              >
+                Download cv
+              </a>
             </div>
           </div>
 
-          <aside class="hero-profile glass-panel reveal" aria-label="Quick profile details">
-            <h2>Quick Profile</h2>
+          <aside class="hero-profile glass-panel reveal" aria-label="Korte profielgegevens">
+            <p class="profile-kicker">Profiel in het kort</p>
+            <h2>Kort overzicht</h2>
+            <div class="profile-grid">
+              <div class="profile-block">
+                <span>Focus</span>
+                <strong>Technische groei &amp; gestructureerd werk</strong>
+              </div>
+              <div class="profile-block">
+                <span>Werkstijl</span>
+                <strong>Praktisch, sociaal, betrouwbaar</strong>
+              </div>
+              <div class="profile-block">
+                <span>Open voor</span>
+                <strong>Technische teams &amp; sterke operationele omgevingen</strong>
+              </div>
+            </div>
             <ul class="meta-list">
-              <li><span>Location</span><strong>Oosterhout, Netherlands</strong></li>
-              <li><span>Languages</span><strong>Dutch, English</strong></li>
-              <li><span>Interests</span><strong>People, technology, cars</strong></li>
-              <li><span>Driving Licenses</span><strong>B, AM</strong></li>
+              <li><span>Locatie</span><strong>Oosterhout, Nederland</strong></li>
+              <li><span>Talen</span><strong>Nederlands, Engels</strong></li>
+              <li><span>Interesses</span><strong>Mensen, technologie, auto's</strong></li>
+              <li><span>Rijbewijzen</span><strong>B, AM</strong></li>
             </ul>
+            <p class="profile-note">Privécontactgegevens blijven standaard buiten de publieke pagina.</p>
           </aside>
         </div>
       </section>
@@ -97,32 +195,35 @@
       <section id="about" class="section" aria-labelledby="aboutHeading">
         <div class="container">
           <header class="section-head reveal">
-            <p class="section-label">About Me</p>
-            <h2 id="aboutHeading">Grounded in practical work, driven by technical growth.</h2>
+            <p class="section-label">Over mij</p>
+            <h2 id="aboutHeading">Stevig in de praktijk, gedreven om technisch door te groeien.</h2>
           </header>
 
           <div class="about-layout">
             <article class="glass-panel reveal">
               <p>
-                I enjoy technical and operational environments where reliability matters. My work
-                path combines electrical training, warehouse operations, and customer support. That
-                mix taught me to stay calm, communicate clearly, and keep quality consistent.
+                Ik kom uit een combinatie van elektrotechniek en praktijkwerk in logistiek en
+                magazijn. Daardoor kijk ik nuchter naar techniek: duidelijk werken, overzicht
+                houden en zorgen dat het gewoon klopt. Ik werk graag in teams waar systemen helder
+                zijn, afspraken duidelijk zijn en de uitvoering telt.
               </p>
               <p>
-                I am naturally social and team-oriented, and I like helping people while keeping
-                workflows organized. My next step is to continue developing in technical roles where
-                practical thinking and discipline are valued.
+                Wat mij typeert is rust en betrouwbaarheid. Onder druk blijf ik overzicht houden en
+                werk ik stap voor stap door. Ik leer het liefst in de praktijk en groei bewust door
+                richting technische functies via BBL elektrotechniek. Ik ben niet iemand van grote
+                praatjes, maar iemand die structuur brengt, problemen praktisch oplost, snel buiten
+                de standaard kaders denkt en elke dag gewoon levert.
               </p>
             </article>
 
             <article class="glass-panel reveal">
-              <h3>Working style</h3>
+              <h3>Werkstijl</h3>
               <ul class="plain-list">
-                <li>Practical and hands-on approach to daily tasks</li>
-                <li>Structured execution with attention to safety and order</li>
-                <li>Comfortable in both technical and customer-facing situations</li>
-                <li>Calm under pressure and consistent in teamwork</li>
-                <li>Motivated to learn fast and improve continuously</li>
+                <li>Hands-on aanpak met focus op uitvoering</li>
+                <li>Rustig onder druk en sterk in overzicht houden</li>
+                <li>Duidelijk en gestructureerd werken met aandacht voor veiligheid</li>
+                <li>Snel praktisch en buiten de standaard kaders denken als dat nodig is</li>
+                <li>Bewust doorgroeien richting techniek via BBL elektrotechniek</li>
               </ul>
             </article>
           </div>
@@ -132,94 +233,111 @@
       <section id="experience" class="section" aria-labelledby="experienceHeading">
         <div class="container">
           <header class="section-head reveal">
-            <p class="section-label">Work Experience</p>
-            <h2 id="experienceHeading">Professional path</h2>
+            <p class="section-label">Werkervaring</p>
+            <h2 id="experienceHeading">Van praktijkervaring naar technische groei</h2>
           </header>
 
           <div class="timeline" id="timeline">
-            <article class="timeline-item glass-panel reveal" data-secret="Small details prevent big issues.">
+            <article class="timeline-item glass-panel reveal" data-secret="Rust in je hoofd helpt ook bij storingen.">
+              <header>
+                <h3>Leerling Monteur Technische Dienst</h3>
+                <p class="timeline-meta">Bostik B.V | Nederland | augustus 2025 - heden</p>
+              </header>
+              <p class="timeline-summary">
+                Huidige stap richting techniek binnen een industriële omgeving, waar ik dagelijks
+                leer, meewerk en mijn elektrotechnische basis verder in de praktijk breng.
+              </p>
+              <ul>
+                <li>Werken binnen de technische dienst in een industriële omgeving.</li>
+                <li>Ondersteunen bij onderhoud, storingen en technische installaties.</li>
+                <li>Elektrotechniek praktisch toepassen en verder ontwikkelen op de werkvloer.</li>
+                <li>Samenwerken met ervaren monteurs en doorgroeien in technische kennis.</li>
+              </ul>
+            </article>
+
+            <article class="timeline-item glass-panel reveal" data-secret="Kleine details voorkomen grote problemen.">
               <header>
                 <h3>Magazijnmedewerker</h3>
-                <p class="timeline-meta">Bailey | Oosterhout | Oct 2023 - Present</p>
+                <p class="timeline-meta">Bailey | Oosterhout | oktober 2023 - juli 2025</p>
               </header>
               <p class="timeline-summary">
-                Warehouse role focused on daily flow, organization, and consistent execution.
+                Functie waarin ik mijn gevoel voor structuur, tempo en constante uitvoering verder
+                heb versterkt.
               </p>
               <ul>
-                <li>Support inbound and outbound warehouse activities.</li>
-                <li>Help maintain accurate stock movement and order preparation flow.</li>
-                <li>Contribute to a safe, structured, and efficient work environment.</li>
-                <li>[Add recent role details]</li>
-                <li>[Add achievements]</li>
+                <li>Ondersteunen van inkomende en uitgaande magazijnwerkzaamheden.</li>
+                <li>Meewerken aan een nauwkeurige goederenstroom en orderverwerking.</li>
+                <li>Materialen, werkplekken en routines gedurende de dag georganiseerd houden.</li>
+                <li>Bijdragen aan een veilige, gestructureerde en efficiënte werkomgeving.</li>
               </ul>
             </article>
 
-            <article class="timeline-item glass-panel reveal" data-secret="Clean organization saves time every day.">
+            <article class="timeline-item glass-panel reveal" data-secret="Goede organisatie bespaart elke dag tijd.">
               <header>
                 <h3>Balie-/Magazijnmedewerker</h3>
-                <p class="timeline-meta">Yesss | Oosterhout | Jul 2022 - Jul 2023</p>
+                <p class="timeline-meta">Yesss | Oosterhout | juli 2022 - juli 2023</p>
               </header>
               <p class="timeline-summary">
-                Combined customer counter support and warehouse operations in a practical,
-                service-oriented role.
+                Combinatie van baliewerk en magazijnwerk, waarin klantcontact en logistieke
+                nauwkeurigheid samenkwamen.
               </p>
               <ul>
-                <li>Helped customers at the counter with practical and friendly service.</li>
-                <li>Provided advising and sales support based on customer needs.</li>
-                <li>Prepared customer orders and supported timely handover.</li>
-                <li>Kept warehouse, counter, and offices organized.</li>
-                <li>Received and checked incoming goods for accuracy and condition.</li>
+                <li>Klanten aan de balie geholpen met praktische en vriendelijke service.</li>
+                <li>Advies gegeven en verkoop ondersteund op basis van de vraag van de klant.</li>
+                <li>Klantorders voorbereid en gezorgd voor een nette en tijdige afhandeling.</li>
+                <li>Magazijn, balie en kantoorruimtes georganiseerd gehouden.</li>
+                <li>Binnenkomende goederen ontvangen en gecontroleerd op juistheid en staat.</li>
               </ul>
             </article>
 
-            <article class="timeline-item glass-panel reveal" data-secret="Learn fast. Work steady. Improve every week.">
+            <article class="timeline-item glass-panel reveal" data-secret="Snel leren. Rustig werken. Elke week beter worden.">
               <header>
                 <h3>Hulpmonteur</h3>
-                <p class="timeline-meta">R&amp;S Electro | Oosterhout | Jul 2021 - Jul 2022</p>
+                <p class="timeline-meta">R&amp;S Electro | Oosterhout | juli 2021 - juli 2022</p>
               </header>
               <p class="timeline-summary">
-                Assisted field activities in electrical environments while strengthening practical
-                technical discipline.
+                Eerste gerichte stap terug de techniek in, met praktische ervaring in
+                installatiewerk en samenwerken op locatie.
               </p>
               <ul>
-                <li>Supported electrical installation tasks under guidance.</li>
-                <li>Prepared tools, materials, and work areas for daily execution.</li>
-                <li>Followed safety procedures and team instructions on site.</li>
-                <li>[Add exact project types]</li>
-                <li>[Add achievements]</li>
+                <li>Geholpen bij elektrotechnische installatiewerkzaamheden onder begeleiding.</li>
+                <li>Gereedschap, materialen en werkplekken voorbereid voor de dagelijkse uitvoering.</li>
+                <li>Veiligheidsprocedures en instructies op locatie zorgvuldig gevolgd.</li>
+                <li>Collega's praktisch ondersteund tijdens montage- en installatiewerk.</li>
               </ul>
             </article>
 
-            <article class="timeline-item glass-panel reveal" data-secret="Strong foundations beat shortcuts.">
+            <article class="timeline-item glass-panel reveal" data-secret="Een sterke basis is beter dan een snelle omweg.">
               <header>
                 <h3>Leerling Monteur</h3>
-                <p class="timeline-meta">IW Brabant-Zeeland | Breda | Jun 2018 - Jul 2020</p>
+                <p class="timeline-meta">IW Brabant-Zeeland | Breda | juni 2018 - juli 2020</p>
               </header>
               <p class="timeline-summary">
-                Apprenticeship period focused on electrical installation fundamentals and practical
-                execution in real work settings.
+                Hier is de basis gelegd voor mijn technische richting, met leren en werken in echte
+                praktijksituaties.
               </p>
               <ul>
-                <li>Learned and applied electrical installation basics.</li>
-                <li>Worked alongside experienced professionals in daily technical tasks.</li>
-                <li>Developed practical rhythm, safety awareness, and reliability.</li>
-                <li>[Add exact responsibilities]</li>
+                <li>De basis van elektrotechnische installaties geleerd en toegepast.</li>
+                <li>Samengewerkt met ervaren vakmensen in dagelijkse technische werkzaamheden.</li>
+                <li>Praktisch ritme, veiligheidsbewustzijn en betrouwbaarheid opgebouwd.</li>
+                <li>Een technische basis ontwikkeld door leren in de praktijk.</li>
               </ul>
             </article>
 
-            <article class="timeline-item glass-panel reveal" data-secret="Service speed and quality can go together.">
+            <article class="timeline-item glass-panel reveal" data-secret="Snelheid en servicekwaliteit kunnen prima samen gaan.">
               <header>
                 <h3>Crewlid</h3>
-                <p class="timeline-meta">McDonald&apos;s | Oosterhout | 2016 - Jul 2018</p>
+                <p class="timeline-meta">McDonald&apos;s | Oosterhout | 2016 - juli 2018</p>
               </header>
               <p class="timeline-summary">
-                Built teamwork and service consistency in a fast-paced operational environment.
+                Basisperiode waarin ik discipline, tempo en samenwerken heb ontwikkeld in een drukke
+                werkomgeving.
               </p>
               <ul>
-                <li>Contributed to daily tasks in a structured, high-tempo team setting.</li>
-                <li>Supported consistent service quality and collaboration on shift.</li>
-                <li>Strengthened communication and customer-facing skills.</li>
-                <li>[Add specific responsibilities]</li>
+                <li>Dagelijkse werkzaamheden uitgevoerd in een gestructureerde en snelle teamomgeving.</li>
+                <li>Bijgedragen aan constante servicekwaliteit en goede samenwerking tijdens shifts.</li>
+                <li>Communicatie en klantgerichte vaardigheden verder ontwikkeld.</li>
+                <li>Geleerd om nauwkeurig en servicegericht te blijven tijdens drukke momenten.</li>
               </ul>
             </article>
           </div>
@@ -229,26 +347,51 @@
       <section id="education" class="section" aria-labelledby="educationHeading">
         <div class="container">
           <header class="section-head reveal">
-            <p class="section-label">Education</p>
-            <h2 id="educationHeading">Technical learning journey</h2>
+            <p class="section-label">Opleiding</p>
+            <h2 id="educationHeading">Technische leerroute</h2>
           </header>
 
           <div class="education-grid">
             <article class="glass-panel reveal">
-              <h3>Monteur elektrotechnische installaties</h3>
-              <p class="edu-meta">Radiuscollege | Breda | Jun 2018 - Jul 2020</p>
+              <div class="education-head">
+                <div>
+                  <h3>Monteur elektrotechnische installaties</h3>
+                  <p class="edu-meta">Radiuscollege | Breda | juni 2018 - juli 2020</p>
+                </div>
+                <span class="status-pill">Afgerond</span>
+              </div>
               <p>
-                Completed study period focused on electrical installation fundamentals and practical
-                preparation for technical work.
+                Afgeronde opleiding gericht op de basis van elektrotechnische installaties en een
+                praktische voorbereiding op technisch werk.
               </p>
             </article>
 
             <article class="glass-panel reveal">
-              <h3>Additional Study Period</h3>
-              <p class="edu-meta">Radius College | Breda | Jun 2021 - Jul 2022</p>
+              <div class="education-head">
+                <div>
+                  <h3>Aanvullende studieperiode</h3>
+                  <p class="edu-meta">Radius College | Breda | juni 2021 - juli 2022</p>
+                </div>
+                <span class="status-pill status-pill-muted">Leerroute</span>
+              </div>
               <p>
-                Additional learning period that contributed to broader technical development and
-                career direction. This period was not completed.
+                Deze leerperiode maakte deel uit van mijn ontwikkeling en hielp mijn technische
+                richting verder vorm te geven. De opleiding is uiteindelijk niet afgerond.
+              </p>
+            </article>
+
+            <article class="glass-panel reveal">
+              <div class="education-head">
+                <div>
+                  <h3>Elektrotechniek Industrie niveau 3</h3>
+                  <p class="edu-meta">[Voeg schoolnaam toe] | 's-Hertogenbosch | vanaf 2025 - heden</p>
+                </div>
+                <span class="status-pill">Lopend</span>
+              </div>
+              <p>
+                Sinds 2025 volg ik deze opleiding om mijn technische basis verder te verdiepen
+                richting industriële elektrotechniek. De focus ligt op vakkennis verbreden, veilig
+                werken en techniek nog sterker toepassen in de praktijk.
               </p>
             </article>
           </div>
@@ -258,79 +401,131 @@
       <section id="skills" class="section" aria-labelledby="skillsHeading">
         <div class="container">
           <header class="section-head reveal">
-            <p class="section-label">Skills &amp; Certifications</p>
-            <h2 id="skillsHeading">Practical capability map</h2>
+            <p class="section-label">Vaardigheden &amp; certificaten</p>
+            <h2 id="skillsHeading">Praktisch overzicht</h2>
           </header>
 
           <div class="skills-layout">
             <article class="glass-panel reveal">
-              <h3>Technical and Practical Focus</h3>
-              <p class="small-note">Self-assessed overview for quick context.</p>
+              <h3>Technische en praktische focus</h3>
+              <p class="small-note">
+                Praktische zelfinschatting voor snelle oriëntatie, geen formele testscore.
+              </p>
 
               <div class="skill-bar">
                 <div class="bar-head">
-                  <span>Electrical installation background</span>
-                  <span class="bar-value">0%</span>
+                  <span>Elektrotechnische basis</span>
+                  <span class="bar-value">78%</span>
                 </div>
-                <div class="bar-track"><span class="bar-fill" data-level="78"></span></div>
+                <div
+                  class="bar-track"
+                  role="progressbar"
+                  aria-label="Elektrotechnische basis"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="78"
+                  style="--level: 78%;"
+                >
+                  <span class="bar-fill" data-level="78" style="width: 78%"></span>
+                </div>
               </div>
 
               <div class="skill-bar">
                 <div class="bar-head">
-                  <span>Technical support mindset</span>
-                  <span class="bar-value">0%</span>
+                  <span>Technische denkwijze</span>
+                  <span class="bar-value">80%</span>
                 </div>
-                <div class="bar-track"><span class="bar-fill" data-level="80"></span></div>
+                <div
+                  class="bar-track"
+                  role="progressbar"
+                  aria-label="Technische denkwijze"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="80"
+                  style="--level: 80%;"
+                >
+                  <span class="bar-fill" data-level="80" style="width: 80%"></span>
+                </div>
               </div>
 
               <div class="skill-bar">
                 <div class="bar-head">
-                  <span>Warehouse operations</span>
-                  <span class="bar-value">0%</span>
+                  <span>Magazijnwerk en logistieke flow</span>
+                  <span class="bar-value">86%</span>
                 </div>
-                <div class="bar-track"><span class="bar-fill" data-level="86"></span></div>
+                <div
+                  class="bar-track"
+                  role="progressbar"
+                  aria-label="Magazijnwerk en logistieke flow"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="86"
+                  style="--level: 86%;"
+                >
+                  <span class="bar-fill" data-level="86" style="width: 86%"></span>
+                </div>
               </div>
 
               <div class="skill-bar">
                 <div class="bar-head">
-                  <span>Customer interaction</span>
-                  <span class="bar-value">0%</span>
+                  <span>Klantcontact</span>
+                  <span class="bar-value">82%</span>
                 </div>
-                <div class="bar-track"><span class="bar-fill" data-level="82"></span></div>
+                <div
+                  class="bar-track"
+                  role="progressbar"
+                  aria-label="Klantcontact"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="82"
+                  style="--level: 82%;"
+                >
+                  <span class="bar-fill" data-level="82" style="width: 82%"></span>
+                </div>
               </div>
 
               <div class="skill-bar">
                 <div class="bar-head">
-                  <span>Organization and practical problem solving</span>
-                  <span class="bar-value">0%</span>
+                  <span>Organisatie en praktisch probleemoplossen</span>
+                  <span class="bar-value">84%</span>
                 </div>
-                <div class="bar-track"><span class="bar-fill" data-level="84"></span></div>
+                <div
+                  class="bar-track"
+                  role="progressbar"
+                  aria-label="Organisatie en praktisch probleemoplossen"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="84"
+                  style="--level: 84%;"
+                >
+                  <span class="bar-fill" data-level="84" style="width: 84%"></span>
+                </div>
               </div>
             </article>
 
             <div class="skill-groups">
               <article class="glass-panel reveal">
-                <h3>Technical</h3>
+                <h3>Technisch</h3>
                 <div class="chip-wrap">
-                  <span class="chip">Electrical installation background</span>
-                  <span class="chip">Technical support mindset</span>
-                  <span class="chip">Safety-aware workflow</span>
+                  <span class="chip">Elektrotechnische basis</span>
+                  <span class="chip">Technische denkwijze</span>
+                  <span class="chip">Veilig en gestructureerd werken</span>
                 </div>
               </article>
 
               <article class="glass-panel reveal">
-                <h3>Practical</h3>
+                <h3>Praktisch</h3>
                 <div class="chip-wrap">
-                  <span class="chip">Warehouse operations</span>
-                  <span class="chip">Customer interaction</span>
-                  <span class="chip">Order preparation</span>
-                  <span class="chip">Organization</span>
-                  <span class="chip">Teamwork</span>
+                  <span class="chip">Magazijnwerk</span>
+                  <span class="chip">Klantcontact</span>
+                  <span class="chip">Ordervoorbereiding</span>
+                  <span class="chip">Organisatie</span>
+                  <span class="chip">Samenwerken</span>
                 </div>
               </article>
 
               <article class="glass-panel reveal">
-                <h3>Personal</h3>
+                <h3>Persoonlijk</h3>
                 <div class="chip-wrap">
                   <span class="chip">Sociaal</span>
                   <span class="chip">Vriendelijk</span>
@@ -340,15 +535,15 @@
               </article>
 
               <article class="glass-panel reveal">
-                <h3>Languages</h3>
+                <h3>Talen</h3>
                 <div class="chip-wrap">
-                  <span class="chip">Dutch</span>
-                  <span class="chip">English</span>
+                  <span class="chip">Nederlands</span>
+                  <span class="chip">Engels</span>
                 </div>
               </article>
 
               <article class="glass-panel reveal">
-                <h3>Certifications</h3>
+                <h3>Certificaten</h3>
                 <div class="badge-wrap">
                   <span class="cert-badge">B-VCA</span>
                   <span class="cert-badge">Hoogwerker</span>
@@ -362,34 +557,34 @@
       <section id="strengths" class="section" aria-labelledby="strengthsHeading">
         <div class="container">
           <header class="section-head reveal">
-            <p class="section-label">Personal Strengths</p>
-            <h2 id="strengthsHeading">How I contribute in teams</h2>
+            <p class="section-label">Persoonlijke sterke punten</p>
+            <h2 id="strengthsHeading">Hoe ik bijdraag in een team</h2>
           </header>
 
           <div class="strength-grid">
             <article class="glass-panel reveal">
-              <h3>Social</h3>
-              <p>Comfortable connecting with colleagues and customers.</p>
+              <h3>Sociaal</h3>
+              <p>Ik maak gemakkelijk contact met collega's en klanten.</p>
             </article>
             <article class="glass-panel reveal">
-              <h3>Friendly</h3>
-              <p>Clear and respectful communication in daily collaboration.</p>
+              <h3>Vriendelijk</h3>
+              <p>Duidelijke en respectvolle communicatie in de dagelijkse samenwerking.</p>
             </article>
             <article class="glass-panel reveal">
-              <h3>Patient</h3>
-              <p>Steady mindset when pressure rises or tasks become complex.</p>
+              <h3>Geduldig</h3>
+              <p>Rustige instelling wanneer de druk stijgt of taken complexer worden.</p>
             </article>
             <article class="glass-panel reveal">
-              <h3>Helpful</h3>
-              <p>Supportive attitude and practical assistance where needed.</p>
+              <h3>Hulpvaardig</h3>
+              <p>Ondersteunende houding en praktische hulp waar dat nodig is.</p>
             </article>
             <article class="glass-panel reveal">
-              <h3>Practical mindset</h3>
-              <p>Focused on realistic solutions that work in the real world.</p>
+              <h3>Praktische instelling</h3>
+              <p>Gericht op realistische oplossingen die in de praktijk echt werken.</p>
             </article>
             <article class="glass-panel reveal">
-              <h3>Reliable work ethic</h3>
-              <p>Consistent execution, ownership, and follow-through.</p>
+              <h3>Betrouwbare werkhouding</h3>
+              <p>Constante inzet, verantwoordelijkheid nemen en werk netjes afronden.</p>
             </article>
           </div>
         </div>
@@ -399,46 +594,68 @@
         <div class="container">
           <header class="section-head reveal">
             <p class="section-label">Contact</p>
-            <h2 id="contactHeading">Open to technical opportunities</h2>
+            <h2 id="contactHeading">Open voor technische kansen</h2>
           </header>
 
           <article class="glass-panel contact-panel reveal">
             <div class="contact-main">
               <p>
-                If you are looking for someone practical, reliable, and motivated to keep learning,
-                feel free to connect.
+                Zoek je iemand die praktisch, betrouwbaar en gemotiveerd is om te blijven leren,
+                dan kom ik graag in contact.
+              </p>
+              <p class="contact-privacy">
+                Privécontactgegevens blijven standaard buiten de publieke pagina en kunnen direct
+                gedeeld worden wanneer dat nodig is.
               </p>
               <div class="contact-actions">
-                <a class="btn btn-primary" href="#" data-placeholder-link>LinkedIn</a>
-                <a class="btn btn-ghost" href="#" data-placeholder-link>Email: [Add email]</a>
-                <a class="btn btn-glass" href="#" data-placeholder-link>Phone: [Add phone]</a>
-                <a class="btn btn-glass" href="#" data-download-placeholder>Download CV</a>
+                <a class="btn btn-primary" href="#" data-contact-link="linkedin" data-fallback-label="LinkedIn op aanvraag">
+                  LinkedIn
+                </a>
+                <a class="btn btn-ghost" href="#" data-contact-link="email" data-fallback-label="E-mail op aanvraag">
+                  E-mail
+                </a>
+                <a class="btn btn-glass" href="#" data-contact-link="phone" data-fallback-label="Telefoon op aanvraag">
+                  Telefoon
+                </a>
+                <a
+                  class="btn btn-glass"
+                  href="#"
+                  data-contact-link="cv"
+                  data-fallback-label="Cv op aanvraag"
+                  data-contact-download="true"
+                >
+                  Download cv
+                </a>
               </div>
             </div>
 
             <div class="contact-side">
-              <p><span>Location</span><strong>Oosterhout, Netherlands</strong></p>
-              <p><span>LinkedIn</span><strong>[Add LinkedIn URL]</strong></p>
-              <p><span>Email</span><strong>[Add email]</strong></p>
-              <p><span>Phone</span><strong>[Add phone]</strong></p>
+              <p><span>Locatie</span><strong>Oosterhout, Nederland</strong></p>
+              <p><span>Beschikbaarheid</span><strong>Open voor technische kansen</strong></p>
+              <p><span>LinkedIn</span><strong data-contact-value="linkedin">Op aanvraag beschikbaar</strong></p>
+              <p><span>E-mail</span><strong data-contact-value="email">Wordt privé gedeeld</strong></p>
+              <p><span>Telefoon</span><strong data-contact-value="phone">Wordt privé gedeeld</strong></p>
             </div>
           </article>
         </div>
       </section>
 
-      <section id="easter-eggs" class="section" aria-labelledby="easterHeading">
+      <section id="quiet-details" class="section" aria-labelledby="quietDetailsHeading">
         <div class="container">
           <header class="section-head reveal">
-            <p class="section-label">Hidden Easter Eggs</p>
-            <h2 id="easterHeading">Quiet details for curious visitors</h2>
+            <p class="section-label">Verborgen details</p>
+            <h2 id="quietDetailsHeading">Kleine details voor wie goed kijkt</h2>
           </header>
 
-          <article class="glass-panel reveal">
-            <ul class="plain-list">
-              <li>A hidden blueprint view can be unlocked.</li>
-              <li>The small gear in the corner enables engineer mode.</li>
-              <li>Timeline cards reveal subtle notes when hovered.</li>
-              <li>The footer carries a low-key signature message.</li>
+          <article class="glass-panel quiet-panel reveal">
+            <p class="quiet-copy">
+              Kleine technische details geven de site net wat extra karakter, zonder de inhoud in de weg te zitten.
+            </p>
+            <ul class="quiet-list">
+              <li>Blueprint-modus voor een meer schematische weergave van de pagina.</li>
+              <li>Engineer-modus via het zwevende tandwiel in de hoek.</li>
+              <li>Subtiele timeline-notities die zichtbaar worden bij hover.</li>
+              <li>Een rustige footer-signature voor bezoekers die helemaal doorlezen.</li>
             </ul>
           </article>
         </div>
@@ -451,16 +668,20 @@
         <button
           id="blueprintToggle"
           class="blueprint-toggle"
-          aria-label="Toggle blueprint mode"
-          title="Blueprint mode"
+          aria-label="Schakel blueprint-modus"
+          title="Blueprint-modus"
         >
-          .
+          <svg class="blueprint-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M5 5h4v4H5zM10 5h4v4h-4zM15 5h4v4h-4zM5 10h4v4H5zM10 10h4v4h-4zM15 10h4v4h-4zM5 15h4v4H5zM10 15h4v4h-4zM15 15h4v4h-4z"
+            ></path>
+          </svg>
         </button>
-        <p class="footer-secret">Built with patience, coffee and practical thinking.</p>
+        <p class="footer-secret">Gebouwd met geduld, koffie en praktisch denken.</p>
       </div>
     </footer>
 
-    <button id="engineerToggle" class="engineer-toggle" aria-label="Toggle engineer mode" title="Engineer mode">
+    <button id="engineerToggle" class="engineer-toggle" aria-label="Schakel engineer-modus" title="Engineer-modus">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path
           d="M20.5 13.2v-2.4l-2-.5a6.8 6.8 0 0 0-.6-1.5l1.1-1.8-1.7-1.7-1.8 1.1a6.8 6.8 0 0 0-1.5-.6l-.5-2H11l-.5 2a6.8 6.8 0 0 0-1.5.6L7.2 5.3 5.5 7l1.1 1.8c-.3.5-.5 1-.6 1.5l-2 .5v2.4l2 .5c.1.5.3 1 .6 1.5L5.5 17l1.7 1.7 1.8-1.1c.5.3 1 .5 1.5.6l.5 2h2.4l.5-2c.5-.1 1-.3 1.5-.6l1.8 1.1 1.7-1.7-1.1-1.8c.3-.5.5-1 .6-1.5l2-.5ZM12.2 15.4a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8Z"
@@ -470,6 +691,6 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20260402e"></script>
   </body>
 </html>

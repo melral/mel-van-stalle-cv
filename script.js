@@ -7,11 +7,34 @@
     engineer: "mel_engineer"
   };
 
+  // Update these values when real contact details or a CV file are ready to go live.
+  const PROFILE_LINKS = {
+    linkedin: "https://www.linkedin.com/in/mel-van-stalle-08941a290",
+    email: "",
+    phone: "",
+    cv: ""
+  };
+
+  const CONTACT_DEFAULTS = {
+    linkedin: "Op aanvraag beschikbaar",
+    email: "Wordt privé gedeeld",
+    phone: "Wordt privé gedeeld",
+    cv: "Cv op aanvraag"
+  };
+
+  const THEME_COLORS = {
+    dark: "#0b1320",
+    light: "#f4f7fc"
+  };
+
   const root = document.documentElement;
   const body = document.body;
+  const desktopNavQuery = window.matchMedia("(min-width: 860px)");
 
   const themeToggle = document.getElementById("themeToggle");
-  const themeGlyph = document.getElementById("themeGlyph");
+  const themeColorMeta = document.getElementById("themeColorMeta");
+  const navToggle = document.getElementById("navToggle");
+  const siteNav = document.getElementById("siteNav");
   const blueprintToggle = document.getElementById("blueprintToggle");
   const engineerToggle = document.getElementById("engineerToggle");
   const brandToggle = document.getElementById("brandToggle");
@@ -50,15 +73,16 @@
   const updateThemeUI = (theme) => {
     if (!themeToggle) return;
     const isDark = theme === "dark";
-    themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-    themeToggle.setAttribute("title", isDark ? "Light mode" : "Dark mode");
-    if (themeGlyph) {
-      themeGlyph.textContent = isDark ? "D" : "L";
+    themeToggle.setAttribute("aria-label", isDark ? "Schakel naar lichte modus" : "Schakel naar donkere modus");
+    themeToggle.setAttribute("title", isDark ? "Lichte modus" : "Donkere modus");
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", THEME_COLORS[theme] || THEME_COLORS.dark);
     }
   };
 
   const applyTheme = (theme) => {
     root.setAttribute("data-theme", theme);
+    root.style.colorScheme = theme;
     safeSet(STORAGE_KEYS.theme, theme);
     updateThemeUI(theme);
   };
@@ -75,12 +99,95 @@
     if (engineerToggle) engineerToggle.setAttribute("aria-pressed", String(enabled));
   };
 
+  const applyNavOpen = (enabled) => {
+    const isDesktop = desktopNavQuery.matches;
+    const navOpen = isDesktop ? false : enabled;
+    body.setAttribute("data-nav-open", String(navOpen));
+    if (navToggle) {
+      navToggle.hidden = isDesktop;
+      navToggle.toggleAttribute("hidden", isDesktop);
+      navToggle.style.display = isDesktop ? "none" : "grid";
+      navToggle.style.pointerEvents = isDesktop ? "none" : "";
+      navToggle.setAttribute("aria-expanded", String(navOpen));
+      navToggle.setAttribute("aria-label", navOpen ? "Sluit navigatie" : "Open navigatie");
+    }
+    if (siteNav) {
+      siteNav.setAttribute("aria-hidden", isDesktop ? "false" : String(!navOpen));
+    }
+  };
+
+  const buildContactHref = (key, value) => {
+    if (key === "email") return `mailto:${value}`;
+    if (key === "phone") return `tel:${value.replace(/\s+/g, "")}`;
+    return value;
+  };
+
+  const formatContactValue = (key, value) => {
+    if (key === "cv") return "Klaar om te downloaden";
+    return value;
+  };
+
+  const applyContactData = () => {
+    document.querySelectorAll("[data-contact-link]").forEach((link) => {
+      const key = link.dataset.contactLink;
+      if (!key) return;
+
+      const value = PROFILE_LINKS[key]?.trim();
+      const fallbackLabel = link.dataset.fallbackLabel || CONTACT_DEFAULTS[key] || "Op aanvraag beschikbaar";
+      const isDownload = link.hasAttribute("data-contact-download");
+
+      if (value) {
+        link.classList.remove("is-disabled");
+        link.removeAttribute("aria-disabled");
+        link.removeAttribute("tabindex");
+        link.setAttribute("href", buildContactHref(key, value));
+
+        if (key === "linkedin") {
+          link.setAttribute("target", "_blank");
+          link.setAttribute("rel", "noreferrer");
+        } else {
+          link.removeAttribute("target");
+          link.removeAttribute("rel");
+        }
+
+        if (isDownload) {
+          link.setAttribute("download", "");
+        } else {
+          link.removeAttribute("download");
+        }
+      } else {
+        link.classList.add("is-disabled");
+        link.setAttribute("aria-disabled", "true");
+        link.setAttribute("tabindex", "-1");
+        link.removeAttribute("href");
+        link.removeAttribute("target");
+        link.removeAttribute("rel");
+        link.removeAttribute("download");
+        link.textContent = fallbackLabel;
+      }
+    });
+
+    document.querySelectorAll("[data-contact-value]").forEach((valueNode) => {
+      const key = valueNode.dataset.contactValue;
+      if (!key) return;
+      const value = PROFILE_LINKS[key]?.trim();
+      valueNode.textContent = value ? formatContactValue(key, value) : CONTACT_DEFAULTS[key] || "Op aanvraag beschikbaar";
+    });
+  };
+
   const storedTheme = safeGet(STORAGE_KEYS.theme);
   const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
   applyTheme(storedTheme || (prefersLight ? "light" : "dark"));
-
   applyBlueprint(safeGet(STORAGE_KEYS.blueprint) === "true");
   applyEngineer(safeGet(STORAGE_KEYS.engineer) === "true");
+  applyNavOpen(false);
+  applyContactData();
+
+  if (desktopNavQuery.addEventListener) {
+    desktopNavQuery.addEventListener("change", () => applyNavOpen(false));
+  } else if (desktopNavQuery.addListener) {
+    desktopNavQuery.addListener(() => applyNavOpen(false));
+  }
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
@@ -89,11 +196,18 @@
     });
   }
 
+  if (navToggle) {
+    navToggle.addEventListener("click", () => {
+      const next = body.getAttribute("data-nav-open") !== "true";
+      applyNavOpen(next);
+    });
+  }
+
   if (blueprintToggle) {
     blueprintToggle.addEventListener("click", () => {
       const next = root.getAttribute("data-blueprint") !== "true";
       applyBlueprint(next);
-      showToast(next ? "Blueprint mode enabled." : "Blueprint mode disabled.");
+      showToast(next ? "Blueprint-modus ingeschakeld." : "Blueprint-modus uitgeschakeld.");
     });
   }
 
@@ -101,7 +215,7 @@
     engineerToggle.addEventListener("click", () => {
       const next = body.getAttribute("data-engineer") !== "true";
       applyEngineer(next);
-      showToast(next ? "Engineer mode enabled." : "Engineer mode disabled.");
+      showToast(next ? "Engineer-modus ingeschakeld." : "Engineer-modus uitgeschakeld.");
     });
   }
 
@@ -118,7 +232,7 @@
         clickCount = 0;
         const next = root.getAttribute("data-blueprint") !== "true";
         applyBlueprint(next);
-        showToast(next ? "Blueprint mode enabled." : "Blueprint mode disabled.");
+        showToast(next ? "Blueprint-modus ingeschakeld." : "Blueprint-modus uitgeschakeld.");
         return;
       }
 
@@ -144,26 +258,32 @@
 
   window.addEventListener("keydown", (event) => {
     if (isTypingTarget(event.target)) return;
+
+    if (event.key === "Escape" && body.getAttribute("data-nav-open") === "true") {
+      applyNavOpen(false);
+      return;
+    }
+
     const key = event.key.toLowerCase();
 
     if (key === "b") {
       const next = root.getAttribute("data-blueprint") !== "true";
       applyBlueprint(next);
-      showToast(next ? "Blueprint mode enabled." : "Blueprint mode disabled.");
+      showToast(next ? "Blueprint-modus ingeschakeld." : "Blueprint-modus uitgeschakeld.");
     }
 
     if (key === "e") {
       const next = body.getAttribute("data-engineer") !== "true";
       applyEngineer(next);
-      showToast(next ? "Engineer mode enabled." : "Engineer mode disabled.");
+      showToast(next ? "Engineer-modus ingeschakeld." : "Engineer-modus uitgeschakeld.");
     }
   });
 
   const rotatorLines = [
-    "Solving practical problems.",
-    "Building skills.",
-    "Learning fast.",
-    "Technical mindset. Calm execution."
+    "Praktische problemen oplossen.",
+    "Vaardigheden verder opbouwen.",
+    "Snel blijven leren.",
+    "Technische mindset. Rustige uitvoering."
   ];
 
   if (rotatingText && rotatorLines.length > 1 && !prefersReducedMotion) {
@@ -186,23 +306,10 @@
       const target = document.querySelector(targetId);
       if (!target) return;
       event.preventDefault();
+      applyNavOpen(false);
       const offset = 92;
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: "smooth" });
-    });
-  });
-
-  document.querySelectorAll("[data-placeholder-link]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      showToast("Replace this placeholder with your real contact detail.");
-    });
-  });
-
-  document.querySelectorAll("[data-download-placeholder]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      showToast("Add your CV PDF file or URL to enable downloading.");
     });
   });
 
@@ -304,7 +411,13 @@
 
     bars.forEach((bar, index) => {
       const level = Number(bar.dataset.level || 0);
-      const value = bar.closest(".skill-bar")?.querySelector(".bar-value");
+      const row = bar.closest(".skill-bar");
+      const value = row?.querySelector(".bar-value");
+      const track = row?.querySelector(".bar-track");
+      if (track) {
+        track.setAttribute("aria-valuenow", String(level));
+        track.style.setProperty("--level", `${level}%`);
+      }
       window.setTimeout(() => {
         bar.style.width = `${level}%`;
         animateValue(value, level);

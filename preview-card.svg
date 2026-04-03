@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Mel van Stalle technisch cv previewkaart</title>
+  <desc id="desc">Previewkaart voor de premium technische cv-website van Mel van Stalle.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1320"></stop>
+      <stop offset="58%" stop-color="#111d2f"></stop>
+      <stop offset="100%" stop-color="#1a2739"></stop>
+    </linearGradient>
+    <linearGradient id="line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6cc6ff"></stop>
+      <stop offset="100%" stop-color="#8fe8dd"></stop>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"></rect>
+  <circle cx="130" cy="110" r="180" fill="#6cc6ff" fill-opacity="0.12"></circle>
+  <circle cx="1040" cy="120" r="150" fill="#8fe8dd" fill-opacity="0.1"></circle>
+  <circle cx="920" cy="520" r="220" fill="#6cc6ff" fill-opacity="0.08"></circle>
+
+  <g opacity="0.14">
+    <path d="M80 148h1040" stroke="url(#line)" stroke-width="1"></path>
+    <path d="M80 482h1040" stroke="url(#line)" stroke-width="1"></path>
+    <path d="M160 80v470" stroke="#6cc6ff" stroke-width="1"></path>
+    <path d="M1020 80v470" stroke="#8fe8dd" stroke-width="1"></path>
+  </g>
+
+  <rect x="80" y="80" width="1040" height="470" rx="28" fill="#122039" fill-opacity="0.46" stroke="#6cc6ff" stroke-opacity="0.18"></rect>
+
+  <text x="120" y="170" fill="#8fe8dd" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="4">DIGITAAL CV</text>
+  <text x="120" y="270" fill="#ecf1f8" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700">Mel van Stalle</text>
+  <text x="120" y="332" fill="#d9e3f0" font-family="Arial, Helvetica, sans-serif" font-size="25">
+    Technisch professional | Elektrotechnische basis | Praktische probleemoplosser
+  </text>
+  <text x="120" y="402" fill="#a0b1c7" font-family="Arial, Helvetica, sans-serif" font-size="25">
+    Rustige uitvoering. Praktisch denken. Sterk in de operatie.
+  </text>
+
+  <g transform="translate(120 455)">
+    <rect width="258" height="48" rx="24" fill="#1f3550" stroke="#6cc6ff" stroke-opacity="0.22"></rect>
+    <text x="28" y="31" fill="#ecf1f8" font-family="Arial, Helvetica, sans-serif" font-size="20">Elektrotechnische basis</text>
+  </g>
+  <g transform="translate(394 455)">
+    <rect width="218" height="48" rx="24" fill="#1f3550" stroke="#8fe8dd" stroke-opacity="0.24"></rect>
+    <text x="28" y="31" fill="#ecf1f8" font-family="Arial, Helvetica, sans-serif" font-size="20">B-VCA gecertificeerd</text>
+  </g>
+  <g transform="translate(628 455)">
+    <rect width="258" height="48" rx="24" fill="#1f3550" stroke="#6cc6ff" stroke-opacity="0.22"></rect>
+    <text x="28" y="31" fill="#ecf1f8" font-family="Arial, Helvetica, sans-serif" font-size="20">Magazijn &amp; klantcontact</text>
+  </g>
+</svg>
